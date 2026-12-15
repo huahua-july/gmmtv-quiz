@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#261b45">
+<meta name="description" content="GMMTV 粉丝期末考，涵盖男艺人、作品和吉祥物。25 道题，满分 100 分。">
+<title>GMMTV 粉丝期末考</title>
+<style>
+:root{color-scheme:light;--ink:#241c32;--muted:#635a70;--line:#ded7e6;--purple:#563197;--deep:#261b45;--paper:#fffcf8;--lilac:#f0e7fc;--lime:#e6f791}
+*{box-sizing:border-box} html{scroll-padding-top:6rem} body{margin:0;background:#f4eff6;color:var(--ink);font:1rem/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit} button,a,input{touch-action:manipulation} a{color:inherit} button{cursor:pointer} [hidden]{display:none!important}
+:focus-visible{outline:3px solid #8052d8;outline-offset:4px}
+.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.top-inner,.wrap{width:min(1100px,calc(100% - 2rem));margin:auto}
+.top-inner{min-height:66px;display:flex;gap:1rem;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;white-space:nowrap}.brand b{font-size:.83rem;background:var(--deep);color:white;padding:.08rem .42rem;border-radius:4px;font-family:ui-monospace,monospace}
+.progress{display:flex;align-items:center;gap:.65rem;color:var(--muted);font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+progress{width:clamp(48px,12vw,135px);height:8px;border:0;border-radius:99px;overflow:hidden;appearance:none;background:var(--lilac)}
+progress::-webkit-progress-bar{background:var(--lilac)} progress::-webkit-progress-value{background:var(--purple)} progress::-moz-progress-bar{background:var(--purple)}
+.hero{position:relative;overflow:hidden;background:var(--deep);color:var(--paper);margin:1.8rem 0 1.4rem;border-radius:22px;padding:clamp(1.45rem,6vw,4rem);isolation:isolate}
+.hero:after{content:"";position:absolute;z-index:-1;width:355px;height:355px;right:-41px;top:-66px;border-radius:50%;opacity:.6;background:repeating-radial-gradient(circle,transparent 0 20px,#654a92 21px 22px,transparent 23px 34px);transform:scaleX(.94)}
+.hero-tag{display:inline-block;border:1px solid #a188c7;color:#eadbff;border-radius:99px;padding:.19rem .72rem;font-size:.85rem}
+h1{font-size:clamp(2.45rem,7.8vw,5.2rem);line-height:1.06;letter-spacing:-.055em;margin:.8rem 0 .85rem;font-weight:900} h1 span{display:block;color:var(--lime);font-size:.85em;letter-spacing:.015em}
+.hero p{color:#e2d6f0;margin:0 0 1.4rem}.metrics{display:flex;flex-wrap:wrap;gap:.5rem}.metrics span{padding:.24rem .7rem;background:#382958;border:1px solid #725b97;border-radius:7px;font-size:.88rem}
+.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:1.25rem;align-items:start}.side{position:sticky;top:86px}
+.panel,.section,.result{background:var(--paper);border:1px solid var(--line);border-radius:17px}.panel{padding:.9rem}
+.panel h2{font-size:.95rem;margin:.15rem .35rem .5rem}
+nav a{display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.52rem .45rem;text-decoration:none;border-radius:7px;font-size:.91rem}nav a:hover{background:var(--lilac)}nav a span:last-child{color:var(--muted);font-size:.83rem;white-space:nowrap}
+.section{margin-bottom:1.15rem;overflow:hidden}.section-head{background:var(--lilac);padding:1.05rem clamp(1rem,4vw,2rem);border-bottom:1px solid var(--line)}.section-head h2{font-size:1.3rem;line-height:1.35;margin:0}.section-head p{color:var(--muted);margin:.25rem 0 0;font-size:.9rem}
+.questions{padding:0 clamp(1rem,4vw,2rem)}fieldset{border:0;margin:0;padding:0;min-inline-size:0}.question{padding:1.2rem 0}.question+.question{border-top:1px solid var(--line)}legend{font-weight:720;padding:0;margin-bottom:.7rem;max-width:100%}.number{display:inline-block;font:700 .82rem/1 ui-monospace,monospace;color:var(--purple);margin-right:.62rem;min-width:1.25rem}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .65rem}
+.choice{cursor:pointer;display:flex;align-items:center;gap:.58rem;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:.43rem .6rem;line-height:1.35}.choice:hover,.choice:has(:checked){background:var(--lilac);border-color:#9d7bcc}.choice:has(:focus-visible){outline:3px solid #8052d8;outline-offset:2px}.choice input{flex:none;accent-color:var(--purple);width:1rem;height:1rem;margin:0}.letter{color:var(--muted);font-family:ui-monospace,monospace;font-size:.86rem}
+.fill{width:min(100%,28rem);padding:.55rem .7rem;background:white;border:1px solid #b5a7c3;border-radius:8px;color:var(--ink)}
+.submit-box{padding:1rem;background:var(--deep);color:white;border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap}.submit-box p{margin:0;color:#eadbff;font-size:.9rem}
+.primary,.secondary{border:0;border-radius:8px;padding:.55rem 1rem;font-weight:780}.primary{background:var(--lime);color:#252735}.primary:hover{background:#f0ffb5}.secondary{background:var(--lilac);color:var(--deep)}
+.result{padding:clamp(1.2rem,5vw,2.5rem);margin-bottom:1rem}.result h2{margin:0;font-size:1.3rem}.score{display:flex;gap:.75rem;align-items:baseline;color:var(--purple);margin:.15rem 0}.score strong{font-size:clamp(3.5rem,10vw,6rem);line-height:1.15;letter-spacing:-.055em;font-variant-numeric:tabular-nums}.score span{font-weight:700}.result p{margin:.55rem 0}.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1rem 0 1.3rem}.breakdown div{background:var(--lilac);padding:.48rem .75rem;border-radius:7px}.breakdown dd{margin:0;font-weight:800}.footer{color:var(--muted);font-size:.86rem;padding:1.35rem 0 2.3rem;text-align:center}
+dialog{width:min(410px,calc(100% - 2rem));color:var(--ink);padding:1.25rem;border:1px solid var(--line);border-radius:15px;background:var(--paper)}dialog::backdrop{background:#21133780}dialog h2{margin:0;font-size:1.2rem}.actions{display:flex;justify-content:flex-end;gap:.6rem}
+@media(max-width:730px){.layout{display:block}.side{position:static;margin-bottom:.8rem}.panel{padding:.45rem}.panel h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}nav{display:flex;justify-content:space-between}nav a{gap:.25rem;flex:1;flex-wrap:wrap;justify-content:center}.hero{margin-top:1rem}.hero:after{right:-158px;opacity:.36}.top-inner{min-height:57px}}
+@media(max-width:430px){.wrap,.top-inner{width:calc(100% - 1.25rem)}.options{grid-template-columns:1fr}.judgment{grid-template-columns:repeat(2,minmax(0,1fr))}.breakdown div{padding:.35rem;font-size:.9rem}.brand{font-size:.9rem}.brand b{font-size:.72rem}}
+
+.choice.is-correct,.fill.is-correct{background:#e8f7eb;border-color:#43865a;color:#1e5937}
+.choice.is-wrong,.fill.is-wrong{background:#ffeded;border-color:#b05c60;color:#8e252c}
+.choice:has(:disabled){cursor:default}
+.answer-label{margin-left:auto;font-size:.75rem;font-weight:750}
+.feedback{display:flex;flex-wrap:wrap;gap:.35rem .75rem;margin:.55rem 0 0;font-size:.9rem;font-weight:680}
+.feedback-correct{color:#23633e}.feedback-wrong{color:#9e262e}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><b>GMMTV</b> 粉丝期末考</div>
+  <div class="progress"><span id="progress-text">已答 0 / 25</span><progress id="progress" aria-label="答题进度" max="25" value="0"></progress></div>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <span class="hero-tag">粉丝自制试卷</span>
+    <h1>GMMTV<span>粉丝期末考</span></h1>
+    <p>从熟悉的荧幕搭档，到你认得出的吉祥物。</p>
+    <div class="metrics"><span>随机 25 道题</span><span>满分 100 分</span><span>不限时</span></div>
+  </div>
+  <div class="layout">
+    <aside class="side panel" id="directory">
+      <h2>试卷目录</h2>
+      <nav aria-label="试卷目录" id="navigation"></nav>
+    </aside>
+    <div>
+      <section class="result" id="result" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1">交卷成绩</h2>
+        <div class="score"><strong id="score"></strong><span>/ 100 分</span></div>
+        <p id="result-detail"></p>
+        <dl class="breakdown" id="breakdown"></dl>
+        <button class="secondary" type="button" id="restart">换一套题</button>
+      </section>
+      <form id="exam">
+        <div id="sections"></div>
+        <div class="submit-box">
+          <p>交卷后显示成绩和正确答案。空题按 0 分计。</p>
+          <button type="submit" class="primary">交卷并查看分数</button>
+        </div>
+      </form>
+      <noscript><p>请开启浏览器的 JavaScript 后答题。</p></noscript>
+    </div>
+  </div>
+  <footer class="footer">粉丝自制 · 与 GMMTV 官方无关</footer>
+</main>
+<dialog id="confirm">
+  <form method="dialog">
+    <h2>还有题目没有作答</h2>
+    <p id="unanswered"></p>
+    <div class="actions"><button class="secondary" value="continue" autofocus>继续答题</button><button class="primary" value="submit">确认交卷</button></div>
+  </form>
+</dialog>
+<script>
+const banks = [
+  {
+    id: 'choice', label: '单项选择题', heading: '一、单项选择题', points: 5, count: 10, mascots: 4,
+    people: [
+      ['哪两位艺人主演了《我的会长大人》（My School President）？', 'Gemini 和 Fourth', 'Pond 和 Phuwin', 'Force 和 Book', 'Joong 和 Dunk'],
+      ['在《两小无拆》（Bad Buddy）中，谁饰演 Pat？', 'Ohm Pawat', 'Nanon Korapat', 'New Thitipoom', 'Krist Perawat'],
+      ['哪部剧讲述了志愿教师 Tian 到山区后与 Phupha 相识的故事？', 'A Tale of Thousand Stars', 'Not Me', 'Dark Blue Kiss', 'Vice Versa'],
+      ['《不曾遗忘的暮色》（Last Twilight）里，谁饰演 Day？', 'Sea Tawinan', 'Jimmy Jitaraphol', 'First Kanaphan', 'Fourth Nattawat'],
+      ['谁在《Not Me》中一人分饰双胞胎 Black 和 White？', 'Gun Atthaphan', 'Off Jumpol', 'Pond Naravit', 'Book Kasidet'],
+      ['谁在《Never Let Me Go》中饰演 Palm？', 'Pond Naravit', 'Phuwin Tangsakyuen', 'Dunk Natachai', 'Force Jiratchapong'],
+      ['《爱之全蚀》（The Eclipse）中的 Akk 和 Ayan 由谁饰演？', 'First 和 Khaotung', 'Earth 和 Mix', 'Off 和 Gun', 'Jimmy 和 Sea'],
+      ['《Theory of Love》中，谁饰演 Khai？', 'Off Jumpol', 'Gun Atthaphan', 'Tay Tawan', 'Mix Sahaphap'],
+    ],
+    mascot: [
+      ['POLCASAN 的造型结合了哪两种动物的特征？', '北极熊和鲸', '兔子和海豚', '企鹅和鲨鱼', '狐狸和海豹'],
+      ['JAIDEE 对应哪对搭档？', 'JoongDunk', 'TayNew', 'JimmySea', 'ForceBook'],
+      ['下列哪个名字是 GMMTV 官方《Happy Family》歌曲署名中的吉祥物？', 'AVOCEAN', 'Tinn', 'Mhok', 'Cher'],
+      ['TOMAFOX 对应哪对搭档？', 'ForceBook', 'PondPhuwin', 'JoongDunk', 'TayNew'],
+      ['下列哪个是与 OffGun 对应的吉祥物？', 'BABII', 'LUNAR', 'ANY', 'MUVMUV'],
+      ['YUZU MUMU 对应哪对搭档？', 'FirstKhaotung', 'BounPrem', 'GeminiFourth', 'PondPhuwin'],
+    ],
+  },
+  {
+    id: 'judgment', label: '判断题', heading: '二、判断题', points: 2, count: 10, mascots: 4,
+    people: [
+      ['Tay Tawan 和 New Thitipoom 是搭档 TayNew 的两位成员。', true],
+      ['《A Boss and a Babe》由 Force 和 Book 搭档主演。', true],
+      ['Pond Naravit 和 Phuwin Tangsakyuen 是搭档 PondPhuwin 的两位成员。', true],
+      ['JoongDunk 中的 Dunk 指的是 Dunk Natachai。', true],
+      ['Krist Perawat 的英文艺人昵称是 Singto。', false],
+      ['《Vice Versa》的两位主演是 Off 和 Gun。', false],
+      ['《SOTUS: The Series》中，Arthit 和 Kongpob 都是剧里的角色。', true],
+      ['《Cooking Crush》中搭档主演的是 Jimmy 和 Sea。', false],
+    ],
+    mascot: [
+      ['PERMPOON 是与 PondPhuwin 对应的吉祥物。', true],
+      ['GMMTV 官方商店有 LUNAR 主题的手扇。', true],
+      ['GMMTV 官方商店将 VIMMY 的周边命名为 VIMMY LENTICULAR HAND FAN。', true],
+      ['GMMTV 官方商店的 JEWEL 和 METAA 是同一只吉祥物的两个名字。', false],
+      ['GMMTV 官方商店有用 REXXA 命名的吉祥物商品。', true],
+      ['NEONA 只是一部泰剧的英文名，GMMTV 官方商店没有 NEONA 吉祥物商品。', false],
+    ],
+  },
+  {
+    id: 'fill', label: '填空题', heading: '三、填空题', points: 6, count: 5, mascots: 2,
+    people: [
+      ['艺人 Archen Aydin 的英文昵称是什么？', 'Joong'],
+      ['补全艺人的英文名：Nanon ____。', 'Korapat'],
+      ['艺人 Pawat Chittsawangdee 的英文昵称是什么？', 'Ohm', 'Ohm Pawat'],
+      ['艺人 Sahaphap Wongratch 的英文昵称是什么？', 'Mix'],
+      ['补全艺人的英文名：Book ____。', 'Kasidet'],
+      ['艺人 Thanawat Ratanakitpaisan 的英文昵称是什么？', 'Khaotung'],
+    ],
+    mascot: [
+      ['写出与 GeminiFourth 对应的吉祥物英文名。', 'Look Khunnoo', 'Look Khun Noo', 'Look Khun Nu'],
+      ['写出与 KristSingto 对应的吉祥物英文名。', 'King Man'],
+      ['写出与 EarthMix 对应的吉祥物英文名。', 'Mr. Saturnworld', 'Saturnworld'],
+      ['写出与 BounPrem 对应的吉祥物英文名。', 'Paody'],
+      ['写出与 WilliamEst 对应的吉祥物英文名。', 'Wesley'],
+    ],
+  },
+];
+
+function shuffle(items) {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[other]] = [copy[other], copy[index]];
+  }
+  return copy;
+}
+
+function drawPaper(previous = '') {
+  let paper;
+  let signature;
+  do {
+    paper = banks.map(bank => ({
+      ...bank,
+      questions: shuffle([
+        ...shuffle(bank.people).slice(0, bank.count - bank.mascots),
+        ...shuffle(bank.mascot).slice(0, bank.mascots),
+      ]),
+    }));
+    signature = paper.flatMap(section => section.questions.map(question => question[0])).sort().join('\n');
+  } while (signature === previous);
+  return {paper, signature};
+}
+
+const exam = document.querySelector('#exam');
+const navigation = document.querySelector('#navigation');
+const progress = document.querySelector('#progress');
+const progressText = document.querySelector('#progress-text');
+const dialog = document.querySelector('#confirm');
+const result = document.querySelector('#result');
+const submitBox = document.querySelector('.submit-box');
+const sectionRoot = document.querySelector('#sections');
+const entryCount = banks.reduce((total, bank) => total + bank.count, 0);
+const maximum = banks.reduce((total, bank) => total + bank.count * bank.points, 0);
+let current = null;
+const entries = [];
+
+function node(tag, className = '', value = '') {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (value) element.textContent = value;
+  return element;
+}
+
+function renderPaper() {
+  current = drawPaper(current?.signature);
+  entries.length = 0;
+  navigation.replaceChildren();
+  sectionRoot.replaceChildren();
+  for (const section of current.paper) {
+    const link = node('a');
+    link.href = '#' + section.id;
+    link.append(node('span', '', section.label), node('span', '', section.count * section.points + ' 分'));
+    navigation.append(link);
+    const card = node('section', 'section');
+    card.id = section.id;
+    const head = node('div', 'section-head');
+    const title = node('h2', '', section.heading);
+    title.id = section.id + '-title';
+    card.setAttribute('aria-labelledby', title.id);
+    const hint = section.id === 'fill' ? ' · 英文大小写、空格和标点不影响判分' : '';
+    head.append(title, node('p', '', section.count + ' 题 · 每题 ' + section.points + ' 分' + hint));
+    const body = node('div', 'questions');
+
+    for (const [prompt, ...answers] of section.questions) {
+      const name = 'q' + (entries.length + 1);
+      const block = node('div', 'question');
+      const field = node('fieldset');
+      const legend = node('legend');
+      const number = node('span', 'number', String(entries.length + 1).padStart(2, '0'));
+      legend.id = name + '-title';
+      legend.append(number, document.createTextNode(prompt));
+      field.append(legend);
+      const controls = [];
+      const choices = [];
+      let correctIndex = null;
+      if (section.id === 'fill') {
+        const input = node('input', 'fill');
+        input.name = name;
+        input.type = 'text';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.placeholder = '填写英文答案';
+        input.setAttribute('aria-labelledby', legend.id);
+        field.append(input);
+        controls.push(input);
+      } else {
+        const isJudgment = section.id === 'judgment';
+        const options = node('div', isJudgment ? 'options judgment' : 'options');
+        const labels = isJudgment ? ['正确', '错误'] : shuffle(answers);
+        correctIndex = isJudgment ? (answers[0] ? 0 : 1) : labels.indexOf(answers[0]);
+        labels.forEach((label, index) => {
+          const choice = node('label', 'choice');
+          const radio = node('input');
+          radio.type = 'radio';
+          radio.name = name;
+          radio.value = String(index);
+          controls.push(radio);
+          choices.push(choice);
+          choice.append(radio);
+          if (!isJudgment) choice.append(node('span', 'letter', 'ABCD'[index] + '.'));
+          choice.append(node('span', '', label));
+          options.append(choice);
+        });
+        field.append(options);
+      }
+      const feedback = node('div', 'feedback');
+      feedback.id = name + '-feedback';
+      feedback.hidden = true;
+      field.setAttribute('aria-describedby', feedback.id);
+      block.append(field, feedback);
+      body.append(block);
+      entries.push({section, answers, controls, choices, correctIndex, feedback});
+    }
+    card.append(head, body);
+    sectionRoot.append(card);
+  }
+  updateProgress();
+}
+
+function normalize(value) {
+  return value.normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu, '');
+}
+
+function answer(entry) {
+  if (entry.section.id === 'fill') return normalize(entry.controls[0].value);
+  return entry.controls.find(control => control.checked)?.value ?? '';
+}
+
+function isCorrect(entry, value) {
+  if (!value) return false;
+  if (entry.section.id === 'fill') {
+    return entry.answers.some(alias => normalize(alias) === value);
+  }
+  return value === String(entry.correctIndex);
+}
+
+function updateProgress() {
+  const answered = entries.filter(entry => answer(entry) !== '').length;
+  progress.max = entryCount;
+  progress.value = answered;
+  progressText.textContent = '已答 ' + answered + ' / ' + entryCount;
+  return entryCount - answered;
+}
+
+function markAnswer(entry, value, correct) {
+  const feedback = entry.feedback;
+  feedback.hidden = false;
+  const status = correct ? '作答正确' : value ? '作答错误' : '未作答';
+  feedback.append(node('span', correct ? 'feedback-correct' : 'feedback-wrong', status));
+  if (entry.section.id === 'fill') {
+    const input = entry.controls[0];
+    input.readOnly = true;
+    if (value) input.classList.add(correct ? 'is-correct' : 'is-wrong');
+    if (!correct) feedback.append(node('span', 'feedback-correct', '正确答案：' + entry.answers[0]));
+  } else {
+    entry.controls.forEach(control => { control.disabled = true; });
+    const correctChoice = entry.choices[entry.correctIndex];
+    correctChoice.classList.add('is-correct');
+    correctChoice.append(node('span', 'answer-label', '正确答案'));
+    if (value && !correct) {
+      const wrongChoice = entry.choices[Number(value)];
+      wrongChoice.classList.add('is-wrong');
+      wrongChoice.append(node('span', 'answer-label', '你的选择'));
+    }
+  }
+}
+
+function grade() {
+  if (!result.hidden) return;
+  const scores = new Map(banks.map(bank => [bank.id, 0]));
+  let total = 0;
+  let correctCount = 0;
+  for (const entry of entries) {
+    const value = answer(entry);
+    const correct = isCorrect(entry, value);
+    markAnswer(entry, value, correct);
+    if (correct) {
+      total += entry.section.points;
+      correctCount += 1;
+      scores.set(entry.section.id, scores.get(entry.section.id) + entry.section.points);
+    }
+  }
+  document.querySelector('#score').textContent = total;
+  result.querySelector('.score span').textContent = '/ ' + maximum + ' 分';
+  document.querySelector('#result-detail').textContent = '答对 ' + correctCount + ' / ' + entryCount + ' 题';
+  document.querySelector('#breakdown').replaceChildren(...banks.map(bank => {
+    const item = node('div');
+    item.append(node('dt', '', bank.label), node('dd', '', scores.get(bank.id) + ' / ' + bank.count * bank.points + ' 分'));
+    return item;
+  }));
+  submitBox.hidden = true;
+  result.hidden = false;
+  document.querySelector('#result-title').focus({preventScroll:true});
+  result.scrollIntoView({block:'start'});
+}
+
+exam.addEventListener('input', updateProgress);
+exam.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!result.hidden) return;
+  const missing = updateProgress();
+  if (!missing) {
+    grade();
+    return;
+  }
+  document.querySelector('#unanswered').textContent = '还有 ' + missing + ' 题未答。现在交卷，空题按 0 分计。';
+  dialog.returnValue = '';
+  dialog.showModal();
+});
+dialog.addEventListener('close', () => {
+  if (dialog.returnValue === 'submit') grade();
+});
+document.querySelector('#restart').addEventListener('click', () => {
+  result.hidden = true;
+  submitBox.hidden = false;
+  renderPaper();
+  entries[0].controls[0].focus({preventScroll:true});
+  document.querySelector('#choice').scrollIntoView({block:'start'});
+});
+renderPaper();
+</script>
+</body>
+</html>
