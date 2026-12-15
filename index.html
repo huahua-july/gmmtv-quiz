@@ -45,6 +45,8 @@ dialog{width:min(410px,calc(100% - 2rem));color:var(--ink);padding:1.25rem;borde
 .answer-label{margin-left:auto;font-size:.75rem;font-weight:750}
 .feedback{display:flex;flex-wrap:wrap;gap:.35rem .75rem;margin:.55rem 0 0;font-size:.9rem;font-weight:680}
 .feedback-correct{color:#23633e}.feedback-wrong{color:#9e262e}
+.breakdown{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:550px){.breakdown{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -94,7 +96,7 @@ dialog{width:min(410px,calc(100% - 2rem));color:var(--ink);padding:1.25rem;borde
 <script>
 const banks = [
   {
-    id: 'choice', label: '单项选择题', heading: '一、单项选择题', points: 5, count: 10, mascots: 4,
+    id: 'choice', label: '单项选择题', heading: '一、单项选择题', points: 4, count: 8, mascots: 3,
     people: [
       ['《我的会长男友》（My School President）中，Fourth 饰演的 Gun 所在的乐队叫什么？', 'Chinzhilla', 'Cinderella', 'Hot Wave', 'Lionheart'],
       ['《月光鸡油饭》（Moonlight Chicken）结局里，Gemini 饰演的 Heart 打算去哪个国家读大学？', '美国', '英国', '澳大利亚', '加拿大'],
@@ -106,6 +108,14 @@ const banks = [
       ['在《只为你一人》（Never Let Me Go）中，谁饰演受命保护 Nuengdiao 的 Palm？', 'Pond Naravit', 'Phuwin Tangsakyuen', 'Dunk Natachai', 'Force Jiratchapong'],
       ['《爱之全蚀》（The Eclipse）中的 Akk 和 Ayan 由谁饰演？', 'First 和 Khaotung', 'Earth 和 Mix', 'Off 和 Gun', 'Jimmy 和 Sea'],
       ['《爱情理论》（Theory of Love）中，谁饰演 Khai？', 'Off Jumpol', 'Gun Atthaphan', 'Tay Tawan', 'Mix Sahaphap'],
+      ['《不曾遗忘的暮色》（Last Twilight）里，Mhok 和 Day 去哪个府参加 Aon 的婚礼？', '宋卡府', '甲米府', '清迈府', '普吉府'],
+      ['《佳期如许》（Wandee Goodday）中，Great 饰演的 Yoryak 从事什么运动？', '拳击', '游泳', '篮球', '羽毛球'],
+      ['《心跳节拍》（ThamePo: Heart That Skips a Beat）中，Po 起初负责记录哪个男团的演出？', 'MARS', 'JASP.ER', 'Chinzhilla', 'SIZZY'],
+      ['《光年之诗》（Be My Favorite）里，Kawi 借助什么物品回到过去？', '水晶球', '旧相机', '怀表', '录音带'],
+      ['《亦敌亦友》（High School Frenemy）里，Sky 和 Nani 饰演的两位昔日好友叫什么？', 'Saint 和 Shin', 'Kawi 和 Pisaeng', 'Tinn 和 Gun', 'Pat 和 Pran'],
+      ['《鬼宅心慌》（Peaceful Property）中，拥有看见鬼魂能力的 Peach 原本做什么工作？', '厨师', '律师', '摄影师', '医生'],
+      ['Est 代表泰国参加杭州亚运会时，参加的是哪个大项？', '游泳', '田径', '射箭', '羽毛球'],
+      ['2025 年 GMMTV 运动会（GMMTV STARLYMPICS）是第几届？', '第三届', '第二届', '第四届', '第五届'],
     ],
     mascot: [
       ['POLCASAN 的造型结合了哪两种动物的特征？', '北极熊和鲸', '兔子和海豚', '企鹅和鲨鱼', '狐狸和海豹'],
@@ -114,10 +124,31 @@ const banks = [
       ['TOMAFOX 对应哪对搭档？', 'ForceBook', 'PondPhuwin', 'JoongDunk', 'TayNew'],
       ['下列哪个是与 OffGun 对应的吉祥物？', 'BABII', 'LUNAR', 'ANY', 'MUVMUV'],
       ['YUZU MUMU 对应哪对搭档？', 'FirstKhaotung', 'BounPrem', 'GeminiFourth', 'PondPhuwin'],
+      ['哪只吉祥物是穿背带裤的黄色星星，脸颊上有紫色果冻和白色雏菊？', 'CERI', 'PONPON', 'LUNAR', 'BABII'],
+      ['DOMIIA 对应哪对艺人搭档？', 'PerthSanta', 'SeaKeen', 'AouBoom', 'JuniorMark'],
+      ['GMMTV 推出吉祥物 PONPON 时，是为哪对艺人的粉丝设计的？', 'AlmondProgress', 'ForceBook', 'WinnySatang', 'JimmySea'],
     ],
   },
   {
-    id: 'judgment', label: '判断题', heading: '二、判断题', points: 2, count: 10, mascots: 4,
+    id: 'multiple', label: '多项选择题', heading: '二、多项选择题', points: 8, count: 4, mascots: 1,
+    people: [
+      ['以下哪些艺人是 JASP.ER 的成员？', ['Joong', 'Aou', 'Santa', 'Pond'], 'Phuwin', 'Dunk'],
+      ['以下哪些艺人是男团 LYKN 的成员？', ['William', 'Lego', 'Nut', 'Hong', 'Tui'], 'Est', 'Fourth'],
+      ['以下哪些剧有《我们的天空2》（Our Skyy 2）的续篇？', ['《只为你一人》（Never Let Me Go）', '《两小无拆》（Bad Buddy）', '《爱之全蚀》（The Eclipse）'], '《深蓝之吻》（Dark Blue Kiss）', '《天上的鱼》（Fish Upon the Sky）'],
+      ['以下哪些艺人出现在《月光鸡油饭》（Moonlight Chicken）片尾曲《月亮代表我的心》的演唱署名中？', ['Earth', 'Mix', 'Gemini', 'Fourth'], 'Joong', 'Dunk'],
+      ['以下哪些艺人在泰版《流星花园》（F4 Thailand: Boys Over Flowers）中饰演 F4 成员？', ['Bright', 'Win', 'Dew', 'Nani'], 'Ohm', 'Nanon'],
+      ['以下哪些艺人出演了《爱情猎杀》（The Heart Killers）的四位主演角色？', ['First', 'Khaotung', 'Joong', 'Dunk'], 'Pond', 'Phuwin'],
+      ['以下哪些是 2025 年 GMMTV 运动会（GMMTV STARLYMPICS）的正式比赛项目？', ['篮球', '4×100 米接力', '五人制足球'], '游泳', '乒乓球'],
+    ],
+    mascot: [
+      ['以下哪些吉祥物出现在《SAMTUABAHT》官方 MV 的演出署名中？', ['MUVMUV', 'LUNAR', 'ANY'], 'WESLEY', 'TOMAFOX'],
+      ['以下哪些吉祥物的英文名由同一组字母连续重复两次组成？', ['MOMO', 'PONPON'], 'CERI', 'JAIDEE', 'DOMIIA'],
+      ['以下哪些角色作为吉祥物嘉宾登上了 2026 年 SKY NANI S to the N FANCON？', ['SMYLE', 'NEONA', 'ANY', 'LUNAR'], 'CERI', 'PONPON'],
+      ['在 GMMTVNEXT: GENERATION HAPPY 的《Happy Family》表演里，以下哪些是登台的吉祥物？', ['WESLEY', 'CERI', 'PONPON'], 'Kongphop', 'Khabkluen'],
+    ],
+  },
+  {
+    id: 'judgment', label: '判断题', heading: '三、判断题', points: 2, count: 8, mascots: 3,
     people: [
       ['《深蓝之吻》（Dark Blue Kiss）中，Pete 和 Kao 是同一个角色。', false],
       ['《恋爱实习生》（A Boss and a Babe）中，Cher 以实习生的身份来到 Gun 的公司。', true],
@@ -127,18 +158,26 @@ const banks = [
       ['《反之亦爱》（Vice Versa）中，Talay 和 Puen 的故事完全发生在同一个世界。', false],
       ['《一年生》（SOTUS: The Series）中，Arthit 和 Kongpob 都是剧里的角色。', true],
       ['《料理情缘》（Cooking Crush）中搭档主演的是 Jimmy 和 Sea。', false],
+      ['《冥王星爱恋》（Pluto）里，Ai-oon 和 Ob-oom 是双胞胎。', true],
+      ['《世界倾斜23.5度》（23.5）里，Ongsa 在网上以 Earth 的身份和 Sun 聊天。', true],
+      ['《噬血欲情》（My Golden Blood）中，Mark 是吸血鬼。', true],
+      ['《绑走我的心》（Kidnap）里，Ohm Pawat 饰演的人叫 Q。', false],
+      ['《我脑中的星辰》（Star in My Mind）里，Daonuea 和 Khabkluen 高中时就认识。', true],
+      ['泰版《致我们单纯的小美好》（A Love So Beautiful）改编自一部中国作品。', true],
+      ['真人秀《阿尔法计划》（Project Alpha）与男团 LYKN 的选拔有关。', true],
     ],
     mascot: [
       ['PERMPOON 是与 PondPhuwin 对应的吉祥物。', true],
       ['LUNAR 是与 NamtanFilm 对应的吉祥物。', true],
       ['SAMRUAY 是与 PerthSanta 对应的吉祥物。', false],
-      ['在 SKY NANI S to the N FANCON 的南部主题环节中，和 Sky 一起登台的吉祥物中有 SMYLE。', true],
-      ['GMMTV 的《SAMTUABAHT》MV 只有 ANY 一只吉祥物出演。', false],
       ['在 MilkLove 的 WHIMSICAL HOUSE FANCON 上登台的吉祥物是 NEONA。', false],
+      ['NONG NOOONG 的设计结合了水獭和虾。', true],
+      ['JUMMO 是与 JuniorMark 对应的吉祥物。', true],
+      ['LYKYOU 对应的是男团 JASP.ER。', false],
     ],
   },
   {
-    id: 'fill', label: '填空题', heading: '三、填空题', points: 6, count: 5, mascots: 2,
+    id: 'fill', label: '填空题', heading: '四、填空题', points: 4, count: 5, mascots: 2,
     people: [
       ['《假偶天成》（2gether: The Series）中，Tine 找谁假扮自己的男朋友？请填写角色名。', 'Sarawat', 'Wat', '萨拉瓦特', '萨拉瓦'],
       ['泰版《到了30岁还是处男，似乎会变成魔法师》（Cherry Magic）中，Achi 满多少岁时获得读心能力？', '30 岁', '30', '三十', '三十岁'],
@@ -146,6 +185,13 @@ const banks = [
       ['《只是朋友》（Only Friends）中，First 饰演的角色叫什么？', 'Sand', '桑德', '桑'],
       ['《午夜博物馆》（Midnight Museum）中，Gun 饰演的咖啡师后来到博物馆工作。他的角色叫什么？', 'Dome', '多姆'],
       ['泰版《消失的初恋》（My Love Mix-Up!）中，Gemini 饰演哪一位误以为 Atom 喜欢自己的同学？请填写角色名。', 'Kongthap', 'Kong Thap', 'Kongtap', 'Kong Tap'],
+      ['《相爱的我们》（We Are）中，Pond 饰演的 Phum 和 Phuwin 饰演的哪位角色组成一对？', 'Peem', '皮姆', '披姆'],
+      ['《特长生》（The Gifted）里，Nanon 饰演进入特长生班的主角叫什么？', 'Pang', '庞', '潘'],
+      ['《他在清明来看我》（He’s Coming to Me）中，Singto 饰演的鬼魂角色叫什么？', 'Mes', 'Med', 'Met'],
+      ['《迷情酒吧》（The Jungle）里，Luke 饰演的酒吧老板叫什么？', 'Hunter', '亨特'],
+      ['《谁是我的那个他》（Enchanté）中，从法国返回泰国的 Theo 由哪位艺人饰演？', 'Book', 'Book Kasidet', 'Kasidet', 'Kasidet Plookphol'],
+      ['《无人可信》（The Player）中，Joss 饰演的富家少爷叫什么？', 'Tim', '蒂姆'],
+      ['《唯一宝贝》（Only Boo!）中，Keen 饰演想成为偶像的少年。他的角色叫什么？', 'Moo', '穆'],
     ],
     mascot: [
       ['写出与 GeminiFourth 对应的吉祥物英文名。', 'Look Khunnoo', 'Look Khun Noo', 'Look Khun Nu'],
@@ -153,6 +199,9 @@ const banks = [
       ['写出与 EarthMix 对应的吉祥物英文名。', 'Mr. Saturnworld', 'Saturnworld'],
       ['写出与 BounPrem 对应的吉祥物英文名。', 'Paody'],
       ['写出与 WilliamEst 对应的吉祥物英文名。', 'Wesley'],
+      ['写出与 JossGawin 对应的吉祥物英文名。', 'Flarey'],
+      ['写出与 ViewMim 对应的吉祥物英文名。', 'Vimmy'],
+      ['写出与 JanJingjing 对应的吉祥物英文名。', 'Jewel'],
     ],
   },
 ];
@@ -218,7 +267,11 @@ function renderPaper() {
     const title = node('h2', '', section.heading);
     title.id = section.id + '-title';
     card.setAttribute('aria-labelledby', title.id);
-    const hint = section.id === 'fill' ? ' · 大小写、空格和标点不影响判分' : '';
+    const hints = {
+      multiple: ' · 选全且无错选才得分',
+      fill: ' · 大小写、空格和标点不影响判分',
+    };
+    const hint = hints[section.id] ?? '';
     head.append(title, node('p', '', section.count + ' 题 · 每题 ' + section.points + ' 分' + hint));
     const body = node('div', 'questions');
 
@@ -233,7 +286,7 @@ function renderPaper() {
       field.append(legend);
       const controls = [];
       const choices = [];
-      let correctIndex = null;
+      let correctValues = [];
       if (section.id === 'fill') {
         const input = node('input', 'fill');
         input.name = name;
@@ -246,19 +299,21 @@ function renderPaper() {
         controls.push(input);
       } else {
         const isJudgment = section.id === 'judgment';
+        const isMultiple = section.id === 'multiple';
         const options = node('div', isJudgment ? 'options judgment' : 'options');
-        const labels = isJudgment ? ['正确', '错误'] : shuffle(answers);
-        correctIndex = isJudgment ? (answers[0] ? 0 : 1) : labels.indexOf(answers[0]);
+        const correctLabels = isJudgment ? [answers[0] ? '正确' : '错误'] : [answers[0]].flat();
+        const labels = isJudgment ? ['正确', '错误'] : shuffle(answers.flat());
         labels.forEach((label, index) => {
           const choice = node('label', 'choice');
-          const radio = node('input');
-          radio.type = 'radio';
-          radio.name = name;
-          radio.value = String(index);
-          controls.push(radio);
+          const input = node('input');
+          input.type = isMultiple ? 'checkbox' : 'radio';
+          input.name = name;
+          input.value = String(index);
+          if (correctLabels.includes(label)) correctValues.push(input.value);
+          controls.push(input);
           choices.push(choice);
-          choice.append(radio);
-          if (!isJudgment) choice.append(node('span', 'letter', 'ABCD'[index] + '.'));
+          choice.append(input);
+          if (!isJudgment) choice.append(node('span', 'letter', String.fromCharCode(65 + index) + '.'));
           choice.append(node('span', '', label));
           options.append(choice);
         });
@@ -270,7 +325,7 @@ function renderPaper() {
       field.setAttribute('aria-describedby', feedback.id);
       block.append(field, feedback);
       body.append(block);
-      entries.push({section, answers, controls, choices, correctIndex, feedback});
+      entries.push({section, answers, controls, choices, correctValues, feedback});
     }
     card.append(head, body);
     sectionRoot.append(card);
@@ -284,7 +339,7 @@ function normalize(value) {
 
 function answer(entry) {
   if (entry.section.id === 'fill') return normalize(entry.controls[0].value);
-  return entry.controls.find(control => control.checked)?.value ?? '';
+  return entry.controls.filter(control => control.checked).map(control => control.value).join(',');
 }
 
 function isCorrect(entry, value) {
@@ -292,7 +347,7 @@ function isCorrect(entry, value) {
   if (entry.section.id === 'fill') {
     return entry.answers.some(alias => normalize(alias) === value);
   }
-  return value === String(entry.correctIndex);
+  return value === entry.correctValues.join(',');
 }
 
 function updateProgress() {
@@ -314,15 +369,17 @@ function markAnswer(entry, value, correct) {
     if (value) input.classList.add(correct ? 'is-correct' : 'is-wrong');
     if (!correct) feedback.append(node('span', 'feedback-correct', '正确答案：' + entry.answers[0]));
   } else {
-    entry.controls.forEach(control => { control.disabled = true; });
-    const correctChoice = entry.choices[entry.correctIndex];
-    correctChoice.classList.add('is-correct');
-    correctChoice.append(node('span', 'answer-label', '正确答案'));
-    if (value && !correct) {
-      const wrongChoice = entry.choices[Number(value)];
-      wrongChoice.classList.add('is-wrong');
-      wrongChoice.append(node('span', 'answer-label', '你的选择'));
-    }
+    entry.controls.forEach((control, index) => {
+      control.disabled = true;
+      const choice = entry.choices[index];
+      if (entry.correctValues.includes(control.value)) {
+        choice.classList.add('is-correct');
+        choice.append(node('span', 'answer-label', '正确答案'));
+      } else if (control.checked) {
+        choice.classList.add('is-wrong');
+        choice.append(node('span', 'answer-label', '你的选择'));
+      }
+    });
   }
 }
 
